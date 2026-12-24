@@ -94,7 +94,7 @@ if __name__ == '__main__':
     p.add_argument('--serial', '-s', action='store_true', default=False, help="Run on a single CPU")
     p.add_argument('--tmp', default='/tmp', help='Path to a temporary directory where (big) files can be written')
     p.add_argument('--ncpus', '-n', default=os.cpu_count(), type=int)
-    p.add_argument('--max-footprint-length', type=Timedelta, default='14D')
+    p.add_argument('--max-footprint-length', type=Timedelta, default='14D', help="Ignore the part of the footprints that is further back in time than this (default: 14D)")
     p.add_argument('--verbosity', '-v', default='INFO')
     p.add_argument('--background', '-b', type=str, nargs='*', default=None, help="Path or glob pattern pointing to concentrations files to use as background (files should be in the CAMS format). If a 'mix_background' field is present in the observations, the backgrounds won't be re-interpolated")
     p.add_argument('--obs', required=True)
@@ -119,6 +119,7 @@ if __name__ == '__main__':
 
     # Set the max time limit for footprints:
     LumiaFootprintFile.maxlength = args.max_footprint_length
+    logger.info(f'Footprints are limited to {args.max_footprint_length} (use --max-footprint-length to change this)')
 
     # Optional: detect footprints
     if args.check_footprints or 'footprint' not in obs.columns:
